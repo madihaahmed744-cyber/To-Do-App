@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>To Do List App</title>
+    </head>
+    <body>
+        <h1> Add Your To Do List App here.</h1>
+        <form id="myForm" input id="myInput" type="text"></form>
+        <h3>To Do List</h3>
+        <ul id="myItem"></ul>
+        <script>
+            var myForm = document.getElementById("myForm");
+            var myInput = document.getElementById("myInput");
+            var myItem = document.getElementById("myItem");
+            myForm.addEventListener("submit", function(event) {
+                event.preventDefault();
+                createItem(myInput.value);
+                function createItem(inputItems){
+                var items = '<li>${inputItems}<button onclick="deleteItem(this)">Delete</button></li>';
+                myItem.insertAdjacentHTML("beforeend", items);
+                myInput.value = ""                
+                myInput.focus()
+                function deleteItem(ElementToDelete){
+                    ElementToDelete.parentElement.remove();
+                }
+            }});
+        </script>
+    </body>
+</html>
